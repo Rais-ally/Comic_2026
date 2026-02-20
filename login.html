@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMIC 2026 | Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- LOADING -->
+<div id="loading">
+    <div class="loading-title">
+        <span>C</span><span>O</span><span>M</span><span>I</span><span>C</span>
+    </div>
+    <div class="loading-text">tunggu sebentar...</div>
+    <div class="loading-bar">
+        <div class="loading-progress"></div>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="topbar">
+    <div class="logo">COMIC 2026</div>
+    <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+    </div>
+</div>
+
+<!-- SIDE MENU -->
+<div class="side-menu" id="sideMenu">
+    <div class="close-btn" id="closeMenu">✕</div>
+    <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="lomba.html">Lomba</a></li>
+        <li><a href="panduan.html">Panduan</a></li>
+        <li><a href="about.html">Tentang IC</a></li>
+        <li><a href="jadwal.html">Jadwal</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="daftar.html">Daftar</a></li>
+    </ul>
+</div>
+
+<div class="side-overlay" id="sideOverlay"></div>
+
+<!-- HERO -->
+<section class="hero reveal active">
+    <h1>Login Peserta</h1>
+    <div class="subtitle">Masuk ke akun COMIC 2026</div>
+</section>
+
+<!-- LOGIN CARD -->
+<section class="login-section reveal">
+
+    <div class="login-card">
+
+        <form id="loginForm">
+
+            <label>Email</label>
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Masukkan email" required>
+            </div>
+
+            <label>Password</label>
+            <div class="input-group password-group">
+                <input type="password" id="password" placeholder="Masukkan password" required>
+                <span class="toggle-password" onclick="togglePassword()">👁</span>
+            </div>
+
+            <button type="submit" class="daftar">Login</button>
+
+            <p class="login-message" id="loginMessage"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+
+<script>
+function togglePassword() {
+    const pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("loginMessage");
+
+    if(email === "admin@comic.com" && password === "comic2026"){
+        message.style.color = "#00ff88";
+        message.innerHTML = "✅ Login berhasil! Mengalihkan...";
+        setTimeout(()=>{
+            window.location.href = "index.html";
+        },1500);
+    } else {
+        message.style.color = "#ff4444";
+        message.innerHTML = "❌ Email atau password salah!";
+    }
+});
+</script>
+
+</body>
+</html>

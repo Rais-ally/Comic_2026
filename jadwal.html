@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMIC 2026 | Jadwal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<div id="loading">
+    <div class="loading-title">
+        <span>C</span><span>O</span><span>M</span><span>I</span><span>C</span>
+    </div>
+    <div class="loading-text">tunggu sebentar...</div>
+    <div class="loading-bar">
+        <div class="loading-progress"></div>
+    </div>
+</div>
+
+<div class="topbar">
+    <div class="logo">COMIC 2026</div>
+    <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+    </div>
+</div>
+
+<div class="side-menu" id="sideMenu">
+    <div class="close-btn" id="closeMenu">✕</div>
+    <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="lomba.html">Lomba</a></li>
+        <li><a href="panduan.html">Panduan</a></li>
+        <li><a href="about.html">Tentang IC</a></li>
+        <li><a href="jadwal.html">Jadwal</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="daftar.html">Daftar</a></li>
+    </ul>
+</div>
+
+<div class="side-overlay" id="sideOverlay"></div>
+
+<section class="hero reveal active">
+    <h1>Jadwal & Deadline</h1>
+    <div class="subtitle">Pendaftaran Ditutup 1 September 2026</div>
+</section>
+
+<section class="countdown-section reveal">
+    <h1 id="deadline-title">Batas Waktu Pendaftaran</h1>
+    <p id="deadline-status"></p>
+
+    <div class="countdown-boxes">
+        <div class="box"><span id="days">00</span><small>Hari</small></div>
+        <div class="box"><span id="hours">00</span><small>Jam</small></div>
+        <div class="box"><span id="minutes">00</span><small>Menit</small></div>
+        <div class="box"><span id="seconds">00</span><small>Detik</small></div>
+    </div>
+</section>
+
+<script src="script.js"></script>
+
+<script>
+const deadline = new Date("2026-09-01T00:00:00").getTime();
+
+const timer = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = deadline - now;
+
+    if (distance <= 0) {
+        clearInterval(timer);
+        document.getElementById("deadline-title").innerHTML = "Pendaftaran Ditutup";
+        document.getElementById("deadline-status").innerHTML = 
+        "⛔ Maaf, pendaftaran telah resmi ditutup.";
+        document.querySelector(".countdown-boxes").style.display = "none";
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+
+    document.getElementById("deadline-status").innerHTML =
+    "Pendaftaran ditutup dalam " + days + " hari " + hours + " jam " + minutes + " menit " + seconds + " detik";
+
+}, 1000);
+</script>
+
+</body>
+</html>

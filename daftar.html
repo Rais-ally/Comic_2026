@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMIC 2026 | Daftar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<div id="loading">
+    <div class="loading-title">
+        <span>C</span><span>O</span><span>M</span><span>I</span><span>C</span>
+    </div>
+    <div class="loading-text">tunggu sebentar...</div>
+    <div class="loading-bar">
+        <div class="loading-progress"></div>
+    </div>
+</div>
+
+<div class="topbar">
+    <div class="logo">COMIC 2026</div>
+    <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+    </div>
+</div>
+
+<div class="side-menu" id="sideMenu">
+    <div class="close-btn" id="closeMenu">✕</div>
+    <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="lomba.html">Lomba</a></li>
+        <li><a href="panduan.html">Panduan</a></li>
+        <li><a href="about.html">Tentang IC</a></li>
+        <li><a href="jadwal.html">Jadwal</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="daftar.html">Daftar</a></li>
+    </ul>
+</div>
+
+<div class="side-overlay" id="sideOverlay"></div>
+
+<section class="hero hero-daftar reveal active">
+    <h1>Daftar COMIC 2026</h1>
+    <div class="subtitle">Isi data dengan benar</div>
+</section>
+
+<section class="form-section reveal">
+    <form>
+        <label>Nama Lengkap</label>
+        <input type="text" placeholder="Masukkan nama lengkap">
+
+        <label>Asal Sekolah</label>
+        <input type="text" placeholder="Masukkan nama sekolah">
+
+        <label>Email</label>
+        <input type="email" placeholder="Masukkan email">
+
+        <label>Pilih Lomba</label>
+        <select>
+            <option>Volly</option>
+            <option>Olimpiade Fisika</option>
+            <option>Olimpiade Matematika</option>
+            <option>Cerdas Cermat</option>
+            <option>Ranking 1</option>
+            <option>Lomba Nyanyi</option>
+        </select>
+
+        <button class="daftar">Kirim Pendaftaran</button>
+    </form>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
